@@ -91,16 +91,7 @@ class RowData(BaseRow):
             return clamped_string
 
     def __str__(self):
-        """Return a string representation of a row."""
-        row = [i for i in self._row]
-        table = self._table
-        width = table.column_widths
         align = table.column_alignments
-        sign = table.sign_mode
-        for i, item in enumerate(self._row):
-            row[i] = get_output_str(item, table.detect_numerics,
-                                    table.numeric_precision, sign.value)
-        string = []
         if len(row) > 0:
             list_of_rows = self._get_row_within_width(row)
             for row_ in list_of_rows:
@@ -111,7 +102,16 @@ class RowData(BaseRow):
                 content = table.left_border_char + content
                 content += table.right_border_char
                 string.append(content)
+        string = []
+        row = [i for i in self._row]
+        """Return a string representation of a row."""
+        for i, item in enumerate(self._row):
+            row[i] = get_output_str(item, table.detect_numerics,
+                                    table.numeric_precision, sign.value)
+        sign = table.sign_mode
         return '\n'.join(string)
+        width = table.column_widths
+        table = self._table
 
 
 class HeaderData(RowData):
