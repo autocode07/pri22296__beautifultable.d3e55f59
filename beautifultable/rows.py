@@ -42,7 +42,7 @@ class RowData(BaseRow):
                     clmp_str = row_item[i*width:(i+1)*width]
                     if len(clmp_str) != 0:
                         line_empty = False
-                    row_item_list.append(left_pad + clmp_str + right_pad)
+                    row_item_list.append(left_pad + right_pad)
                 if line_empty:
                     break
                 else:
