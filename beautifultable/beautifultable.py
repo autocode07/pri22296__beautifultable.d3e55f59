@@ -663,7 +663,8 @@ class BeautifulTable(object):
         BeautifulTable:
             shallow copy of the BeautifulTable instance.
         """
-        return self[:]
+        import copy as copy_module
+        return copy_module.copy(self)
 
     def get_column_header(self, index):
         """Get header of a column from it's index.
