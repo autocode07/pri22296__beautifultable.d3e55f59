@@ -16,12 +16,10 @@ class BaseRow(object):
         return "{}<{}>".format(type(self).__name__, ', '.join(str(v) for v in self._row))
 
     def __eq__(self, other):
-        if len(self) != len(other):
+        """TODO: Implement this function"""
+        if not isinstance(other, BaseRow):
             return False
-        for i, j in zip(self, other):
-            if i != j:
-                return False
-        return True
+        return self._row == other._row and self._table == other._table
 
     def _append(self, item):
         self._row.append(item)
