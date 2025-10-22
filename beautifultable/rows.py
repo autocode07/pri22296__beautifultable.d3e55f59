@@ -33,21 +33,6 @@ class RowData(BaseRow):
         elif self._table.width_exceed_policy is WidthExceedPolicy.WEP_WRAP:
             # Let's wrap the row
             row_item_list = []
-            for i in itertools.count():
-                line_empty = True
-                for index, row_item in enumerate(row):
-                    width = self._table.column_widths[index] - self._table.left_padding_widths[index] - self._table.right_padding_widths[index]
-                    left_pad = self._table._column_pad * self._table.left_padding_widths[index]
-                    right_pad = self._table._column_pad * self._table.right_padding_widths[index]
-                    clmp_str = row_item[i*width:(i+1)*width]
-                    if len(clmp_str) != 0:
-                        line_empty = False
-                    row_item_list.append(left_pad + clmp_str + right_pad)
-                if line_empty:
-                    break
-                else:
-                    list_of_rows.append(row_item_list)
-                    row_item_list = []
 
         if len(list_of_rows) == 0:
             return [['']*self._table.column_count]
