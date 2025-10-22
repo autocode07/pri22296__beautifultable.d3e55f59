@@ -4,55 +4,6 @@ from .base import BaseRow
 from .enums import WidthExceedPolicy
 
 class RowData(BaseRow):
-    def _get_row_within_width(self, row):
-        """Process a row so that it is clamped by column_width.
-
-        Parameters
-        ----------
-        row : array_like
-             A single row.
-
-        Returns
-        -------
-        list of list:
-            List representation of the `row` after it has been processed according
-            to width exceed policy.
-        """
-        list_of_rows = []
-        if (self._table.width_exceed_policy is WidthExceedPolicy.WEP_STRIP or
-                self._table.width_exceed_policy is WidthExceedPolicy.WEP_ELLIPSIS):
-            # Let's strip the row
-            delimiter = '' if self._table.width_exceed_policy is WidthExceedPolicy.WEP_STRIP else '...'
-            row_item_list = []
-            for index, row_item in enumerate(row):
-                left_pad = self._table._column_pad * self._table.left_padding_widths[index]
-                right_pad = self._table._column_pad * self._table.right_padding_widths[index]
-                clmp_str = left_pad + self._clamp_string(row_item, index, delimiter) + right_pad
-                row_item_list.append(clmp_str)
-            list_of_rows.append(row_item_list)
-        elif self._table.width_exceed_policy is WidthExceedPolicy.WEP_WRAP:
-            # Let's wrap the row
-            row_item_list = []
-            for i in itertools.count():
-                line_empty = True
-                for index, row_item in enumerate(row):
-                    width = self._table.column_widths[index] - self._table.left_padding_widths[index] - self._table.right_padding_widths[index]
-                    left_pad = self._table._column_pad * self._table.left_padding_widths[index]
-                    right_pad = self._table._column_pad * self._table.right_padding_widths[index]
-                    clmp_str = row_item[i*width:(i+1)*width]
-                    if len(clmp_str) != 0:
-                        line_empty = False
-                    row_item_list.append(left_pad + clmp_str + right_pad)
-                if line_empty:
-                    break
-                else:
-                    list_of_rows.append(row_item_list)
-                    row_item_list = []
-
-        if len(list_of_rows) == 0:
-            return [['']*self._table.column_count]
-        else:
-            return list_of_rows
 
     def _clamp_string(self, row_item, column_index, delimiter=''):
         """Clamp `row_item` to fit in column referred by column_index.
