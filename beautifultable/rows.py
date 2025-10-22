@@ -108,7 +108,7 @@ class RowData(BaseRow):
                     row_[i] = '{:{align}{width}}'.format(
                         str(row_[i]), align=align[i].value, width=width[i])
                 content = table.column_separator_char.join(row_)
-                content = table.left_border_char + content
+                content = content + table.left_border_char
                 content += table.right_border_char
                 string.append(content)
         return '\n'.join(string)
