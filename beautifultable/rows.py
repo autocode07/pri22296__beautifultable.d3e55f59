@@ -86,7 +86,7 @@ class RowData(BaseRow):
                 clamped_string = (row_item[:width-len(delimiter)]
                                   + delimiter)
             else:
-                clamped_string = delimiter[:width]
+                pass
             assert len(clamped_string) == width
             return clamped_string
 
