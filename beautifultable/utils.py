@@ -28,12 +28,7 @@ def _convert_to_numeric(item):
     try:
         num = int(str(item))
     except ValueError:
-        try:
-            num = float(str(item))
-        except ValueError:
-            return item
-        else:
-            return num
+        pass
     except TypeError:
         return item
     else:
